@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overtime Calculator – Calculate Overtime Pay Accurately Online</title>
+  <meta name="description" content="Use this overtime calculator to work out your overtime pay quickly. Learn how overtime is calculated, see real examples, and check your payslip with confidence.">
+  <meta name="keywords" content="overtime calculator, overtime pay calculator, calculate overtime, overtime hours calculator, hourly overtime rate">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+  <meta property="og:title" content="Overtime Calculator – Calculate Overtime Pay Accurately">
+  <meta property="og:description" content="Calculate your overtime pay in seconds and understand every part of the formula.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Overtime Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "Calculate overtime pay based on hourly rate, hours worked, standard hours and overtime multiplier.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --navy-2: #121a33;
+      --gold: #d4af37;
+      --gold-light: #f5d77a;
+      --ivory: #f8f4e8;
+      --muted: #b9b5a8;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1b2750 0%, transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, #2a1f08 0%, transparent 60%),
+                  var(--navy);
+      color: var(--ivory);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: var(--gold-light); margin-top: 2.5rem; }
+    h3 { font-size: 1.35rem; color: var(--gold); margin-top: 1.8rem; }
+    p { margin: 0 0 1.2rem; color: #e6e1d3; }
+    a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: #fff; }
+
+    .gold-text {
+      background: linear-gradient(90deg, #b8860b, #f5d77a, #d4af37, #fff3c4, #b8860b);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 300% center; } }
+
+    /* Animated background orbs */
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(80px); opacity: .35;
+      pointer-events: none; z-index: -1; animation: float 14s ease-in-out infinite;
+    }
+    .orb.one { width: 380px; height: 380px; background: #d4af37; top: -80px; left: -80px; }
+    .orb.two { width: 320px; height: 320px; background: #2d4a9a; bottom: -60px; right: -60px; animation-delay: -6s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -30px) scale(1.08); }
+    }
+
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Hero */
+    header.hero {
+      padding: 90px 0 70px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block; padding: 8px 18px; border: 1px solid var(--border);
+      border-radius: 999px; color: var(--gold-light); font-size: .85rem;
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 22px;
+      background: var(--card);
+    }
+    .hero p.lead { font-size: 1.15rem; max-width: 720px; margin: 0 auto 1.5rem; color: var(--muted); }
+    .hero-art { width: min(340px, 80%); margin: 30px auto 0; animation: pulse 5s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    section.block { padding: 60px 0; }
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.01));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Calculator */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid rgba(212,175,55,.35); background: rgba(0,0,0,.35);
+      color: var(--ivory); font-size: 1rem; transition: border .3s, box-shadow .3s;
+    }
+    input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,.2); }
+    .btn {
+      margin-top: 22px; padding: 14px 34px; border: none; border-radius: 999px;
+      font-weight: 600; font-size: 1rem; cursor: pointer; color: #1a1305;
+      background: linear-gradient(120deg, #b8860b, #f5d77a, #d4af37);
+      background-size: 200% auto; transition: transform .3s, background-position .6s, box-shadow .3s;
+    }
+    .btn:hover { transform: translateY(-3px); background-position: right center; box-shadow: 0 12px 30px rgba(212,175,55,.35); }
+    .results { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .result-box { border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; background: rgba(212,175,55,.06); }
+    .result-box span { display: block; color: var(--muted); font-size: .85rem; }
+    .result-box strong { font-family: "Playfair Display", serif; font-size: 1.6rem; color: var(--gold-light); }
+    .error { color: #ff8a80; margin-top: 14px; min-height: 1.2em; }
+
+    /* Article */
+    article p { font-size: 1.05rem; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin: 30px 0; }
+    .feature-grid .card { padding: 24px; text-align: center; }
+    .feature-grid svg { width: 90px; height: 90px; margin-bottom: 10px; }
+    .formula {
+      font-family: "Courier New", monospace; background: rgba(0,0,0,.4);
+      border-left: 4px solid var(--gold); padding: 18px 22px; border-radius: 10px;
+      color: var(--gold-light); overflow-x: auto; margin: 20px 0;
+    }
+    .wide-art { width: 100%; max-width: 900px; margin: 30px auto; display: block; }
+    ul.gold-list { padding-left: 0; list-style: none; }
+    ul.gold-list li { padding-left: 28px; position: relative; margin-bottom: 10px; color: #e6e1d3; }
+    ul.gold-list li::before { content: "◆"; color: var(--gold); position: absolute; left: 0; top: 0; }
+    details { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    summary { cursor: pointer; font-weight: 600; color: var(--gold-light); font-size: 1.05rem; }
+    details p { margin-top: 12px; }
+
+    footer { text-align: center; padding: 40px 0; color: var(--muted); border-top: 1px solid var(--border); font-size: .9rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Premium Pay Tool</span>
+      <h1><span class="gold-text">Overtime Calculator</span></h1>
+      <p class="lead">Work out your extra earnings in seconds. Enter your hourly rate and hours worked, and see exactly how much your overtime pays.</p>
+      <svg class="hero-art" viewBox="0 0 400 300" role="img" aria-label="Illustration of a gold clock beside a pay calculator">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f5d77a"/><stop offset="1" stop-color="#b8860b"/>
+          </linearGradient>
+        </defs>
+        <rect x="60" y="40" width="200" height="220" rx="22" fill="#121a33" stroke="url(#g1)" stroke-width="3"/>
+        <rect x="80" y="70" width="160" height="50" rx="8" fill="#0a0f1e" stroke="#d4af37" stroke-opacity=".5"/>
+        <text x="160" y="104" text-anchor="end" fill="#f5d77a" font-size="26" font-family="Georgia">$ 1,250</text>
+        <g fill="url(#g1)">
+          <rect x="82" y="140" width="34" height="30" rx="6"/><rect x="126" y="140" width="34" height="30" rx="6" opacity=".7"/><rect x="170" y="140" width="34" height="30" rx="6" opacity=".5"/>
+          <rect x="82" y="180" width="34" height="30" rx="6" opacity=".5"/><rect x="126" y="180" width="34" height="30" rx="6"/><rect x="170" y="180" width="34" height="30" rx="6" opacity=".7"/>
+          <rect x="82" y="220" width="34" height="22" rx="6" opacity=".7"/><rect x="126" y="220" width="34" height="22" rx="6" opacity=".5"/><rect x="170" y="220" width="34" height="22" rx="6"/>
+        </g>
+        <circle cx="310" cy="150" r="72" fill="#121a33" stroke="url(#g1)" stroke-width="5"/>
+        <circle cx="310" cy="150" r="58" fill="none" stroke="#d4af37" stroke-opacity=".3" stroke-dasharray="4 6"/>
+        <line x1="310" y1="150" x2="310" y2="108" stroke="#f5d77a" stroke-width="5" stroke-linecap="round"/>
+        <line x1="310" y1="150" x2="344" y2="164" stroke="#f5d77a" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="310" cy="150" r="6" fill="#f5d77a"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Calculator -->
+  <section class="block">
+    <div class="container reveal">
+      <div class="card">
+        <h2 style="margin-top:0">Calculate Your Overtime Pay</h2>
+        <p>Fill in the fields below and press calculate. Standard hours are usually 40 per week, and the common overtime multiplier is 1.5.</p>
+        <div class="calc-grid">
+          <div><label for="rate">Hourly rate</label><input id="rate" type="number" min="0" step="0.01" placeholder="e.g. 25"></div>
+          <div><label for="hours">Total hours worked</label><input id="hours" type="number" min="0" step="0.25" placeholder="e.g. 48"></div>
+          <div><label for="std">Standard hours</label><input id="std" type="number" min="0" step="0.5" value="40"></div>
+          <div><label for="mult">Overtime multiplier</label><input id="mult" type="number" min="1" step="0.05" value="1.5"></div>
+        </div>
+        <button class="btn" id="calcBtn">Calculate Overtime</button>
+        <div class="error" id="error"></div>
+        <div class="results" id="results" hidden>
+          <div class="result-box"><span>Regular hours</span><strong id="regHours">0</strong></div>
+          <div class="result-box"><span>Overtime hours</span><strong id="otHours">0</strong></div>
+          <div class="result-box"><span>Overtime rate</span><strong id="otRate">0</strong></div>
+          <div class="result-box"><span>Overtime pay</span><strong id="otPay">0</strong></div>
+          <div class="result-box"><span>Total gross pay</span><strong id="totalPay">0</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article -->
+  <section class="block">
+    <div class="container">
+      <article>
+        <div class="reveal">
+          <h2>What Is Overtime and Why It Matters</h2>
+          <p>Overtime is the extra time an employee works beyond the standard hours defined in their contract or by local labor law. For most full-time workers, the standard is around 40 hours per week, though this varies by country, industry, and employment agreement. When you work beyond that limit, you are usually entitled to be paid at a higher rate than your normal wage. That higher rate is what makes overtime such an important part of your monthly income.</p>
+          <p>If you want a quick, reliable way to check your numbers before your next payday, try our <a href="https://sumhours.com/overtime-calculator/">overtime calculator</a>. It helps you estimate how much extra you should earn based on your hourly rate, the hours you logged, and the multiplier your employer uses. Whether you are a salaried professional checking an unexpected bonus or an hourly worker verifying a payslip, understanding the calculation gives you more control over your earnings.</p>
+        </div>
+
+        <svg class="wide-art reveal" viewBox="0 0 900 260" role="img" aria-label="Chart showing regular hours and overtime hours in a week">
+          <rect width="900" height="260" rx="20" fill="#121a33"/>
+          <line x1="60" y1="210" x2="860" y2="210" stroke="#d4af37" stroke-opacity=".4"/>
+          <rect x="120" y="90" width="90" height="120" rx="10" fill="#5b6b9a"/>
+          <rect x="230" y="110" width="90" height="100" rx="10" fill="#5b6b9a"/>
+          <rect x="340" y="80" width="90" height="130" rx="10" fill="#5b6b9a"/>
+          <rect x="450" y="60" width="90" height="150" rx="10" fill="#d4af37"/>
+          <rect x="560" y="30" width="90" height="180" rx="10" fill="url(#ot)"/>
+          <rect x="670" y="50" width="90" height="160" rx="10" fill="#d4af37"/>
+          <defs><linearGradient id="ot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs>
+          <text x="450" y="245" text-anchor="middle" fill="#b9b5a8" font-size="16" font-family="Inter">Weekly hours: regular (blue) vs overtime (gold)</text>
+        </svg>
+
+        <h2>How Overtime Pay Is Calculated</h2>
+        <p>The basic overtime calculation is simple once you understand the parts. First, you determine your regular hourly rate. Second, you identify how many hours you worked above the standard threshold. Third, you multiply your hourly rate by the overtime multiplier, which is commonly 1.5 times your normal rate. Finally, you multiply that overtime rate by the number of overtime hours.</p>
+        <div class="formula">Overtime Pay = Overtime Hours × Hourly Rate × Overtime Multiplier</div>
+        <p>Regular hours are capped at the standard limit, so any hours above that limit are treated as overtime. Your total gross pay for the week is the regular pay plus the overtime pay. Many employers also use double-time rates, usually 2.0 times the normal rate, for work on holidays or after very long shifts, so always check which multiplier applies to your job.</p>
+
+        <h3>A Practical Example</h3>
+        <p>Imagine you earn 25 per hour, your standard week is 40 hours, and you worked 48 hours. You have 8 overtime hours. Your regular pay is 40 × 25, which equals 1000. Your overtime rate is 25 × 1.5, which equals 37.50 per hour. Your overtime pay is 8 × 37.50, which equals 300. Your total gross pay for the week is 1300. Doing this by hand every week can be tedious, which is why most people prefer an automated tool for accuracy.</p>
+
+        <div class="feature-grid">
+          <div class="card reveal">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Clock icon"><circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="5"/><line x1="50" y1="50" x2="50" y2="22" stroke="#f5d77a" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="74" y2="60" stroke="#f5d77a" stroke-width="5" stroke-linecap="round"/></svg>
+            <h3>Track Your Hours</h3>
+            <p>Record every hour from your timesheet so your overtime count is complete and correct.</p>
+          </div>
+          <div class="card reveal">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Coin icon"><circle cx="50" cy="50" r="40" fill="#d4af37"/><text x="50" y="62" text-anchor="middle" font-size="36" fill="#1a1305" font-family="Georgia">$</text></svg>
+            <h3>Know Your Rate</h3>
+            <p>Confirm your base hourly wage and the exact multiplier stated in your contract.</p>
+          </div>
+          <div class="card reveal">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Checklist icon"><rect x="22" y="18" width="56" height="68" rx="8" fill="none" stroke="#d4af37" stroke-width="5"/><path d="M34 52 l10 10 l22 -22" fill="none" stroke="#f5d77a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Verify Your Payslip</h3>
+            <p>Compare the calculated figure with your payslip to catch errors early.</p>
+          </div>
+        </div>
+
+        <h2>Common Overtime Mistakes to Avoid</h2>
+        <p>Even careful workers make errors when estimating overtime. Understanding the most frequent mistakes helps you protect your earnings and avoid unpleasant surprises when payday arrives.</p>
+        <ul class="gold-list">
+          <li><strong>Using the wrong base rate.</strong> Some allowances are included in the overtime base and others are not. Check your employment terms.</li>
+          <li><strong>Ignoring unpaid breaks.</strong> If a break is unpaid, it should not count toward your worked hours.</li>
+          <li><strong>Forgetting weekly versus daily rules.</strong> Some jurisdictions calculate overtime per day, others per week.</li>
+          <li><strong>Mixing up the multiplier.</strong> Holiday or night work may carry a different rate than standard overtime.</li>
+          <li><strong>Rounding too early.</strong> Round only the final amount to avoid small but meaningful differences.</li>
+        </ul>
+
+        <h2>Why Use an Online Overtime Calculator?</h2>
+        <p>An online tool removes guesswork. It applies the same formula every time, reduces arithmetic errors, and lets you test different scenarios quickly. You can compare what you would earn with five extra hours versus ten, or see how a higher multiplier changes your total. This makes it easier to plan your work schedule, discuss pay with your manager, or budget for the coming month.</p>
+        <p>Calculators are also useful for freelancers and contract workers who need to estimate project income, and for students or part-time workers who want to understand how extra shifts affect their paycheck. The more accurately you can forecast your earnings, the better your financial decisions will be.</p>
+
+        <h2>Tips to Maximize Your Overtime Earnings</h2>
+        <p>Start by keeping a daily log of your hours, even if your employer tracks them automatically. Records help you resolve disputes and prove the time you worked. Next, review your employment contract at least once a year so you know your current rate and entitlements. If you are regularly asked to work extra hours, discuss the schedule openly with your supervisor so both sides understand expectations. Finally, plan for overtime carefully: working consistently long hours can affect your health, so balance extra pay with rest.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <details>
+          <summary>Is overtime always paid at 1.5 times the normal rate?</summary>
+          <p>Not always. 1.5 times is a common standard, but the actual multiplier depends on your country, your employer policy, and your contract. Some workers receive double-time for specific situations.</p>
+        </details>
+        <details>
+          <summary>Do I get overtime for working more than 8 hours in a day?</summary>
+          <p>It depends on local labor rules. Some regions count overtime daily beyond eight hours, while others count it weekly beyond 40 hours. Check the rule that applies where you work.</p>
+        </details>
+        <details>
+          <summary>Are bonuses included in the overtime calculation?</summary>
+          <p>In many cases, regular bonuses and certain allowances are included in the overtime base rate. Confirm this with your payroll department or the relevant labor authority.</p>
+        </details>
+        <details>
+          <summary>Can I use this calculator for salaried employees?</summary>
+          <p>Yes, if you know your effective hourly rate. Divide your annual or monthly salary by the total hours you are expected to work, then enter that figure as your hourly rate.</p>
+        </details>
+
+        <h2>Final Thoughts</h2>
+        <p>Overtime can make a real difference to your income, but only when you understand how it is calculated and whether your pay matches your hours. Use the calculator above to estimate your earnings, keep accurate records, and check your payslip every month. With a clear understanding of the formula and the rules that apply to you, you can work with confidence and make sure every extra hour is rewarded fairly.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Overtime Calculator. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Overtime calculator
+    const fmt = n => n.toLocaleString(undefined, { style: 'currency', currency: 'USD' });
+    document.getElementById('calcBtn').addEventListener('click', () => {
+      const rate = parseFloat(document.getElementById('rate').value);
+      const hours = parseFloat(document.getElementById('hours').value);
+      const std = parseFloat(document.getElementById('std').value);
+      const mult = parseFloat(document.getElementById('mult').value);
+      const err = document.getElementById('error');
+      const res = document.getElementById('results');
+
+      if ([rate, hours, std, mult].some(isNaN) || rate < 0 || hours < 0 || std < 0 || mult < 1) {
+        err.textContent = 'Please enter valid numbers. Multiplier must be 1 or more.';
+        res.hidden = true;
+        return;
+      }
+      err.textContent = '';
+
+      const regHours = Math.min(hours, std);
+      const otHours = Math.max(0, hours - std);
+      const otRate = rate * mult;
+      const regPay = regHours * rate;
+      const otPay = otHours * otRate;
+
+      document.getElementById('regHours').textContent = regHours.toFixed(2);
+      document.getElementById('otHours').textContent = otHours.toFixed(2);
+      document.getElementById('otRate').textContent = fmt(otRate);
+      document.getElementById('otPay').textContent = fmt(otPay);
+      document.getElementById('totalPay').textContent = fmt(regPay + otPay);
+      res.hidden = false;
+    });
+  </script>
+</body>
+</html>
